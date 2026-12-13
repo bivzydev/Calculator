@@ -12,7 +12,7 @@
         #history { font-size: 14px; color: #888; min-height: 20px; overflow-x: auto; white-space: nowrap; margin-bottom: 5px; }
         #display { width: 100%; font-size: 32px; color: #fff; background: transparent; border: none; text-align: right; outline: none; font-weight: 300; padding: 0; }
         .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(6px, 1.25vh, 10px); }
-        button { padding: clamp(8px, 2vh, 16px) 8px; font-size: 16px; font-weight: 500; cursor: pointer; border: none; border-radius: 8px; background: #2d2d2d; color: #fff; transition: background 0.1s; }
+        button { padding: clamp(6px, 1.5vh, 16px) 8px; font-size: 16px; font-weight: 500; cursor: pointer; border: none; border-radius: 8px; background: #2d2d2d; color: #fff; transition: background 0.1s; }
         button:active { background: #404040; }
         button.sci { background: #383838; color: #a5d6a7; font-size: 14px; }
         button.sci:active { background: #484848; }
@@ -20,7 +20,7 @@
         button.op:active { background: #ff9800; }
         button.fn { background: #d32f2f; color: #fff; }
         button.fn:active { background: #ef5350; }
-        button.eq { grid-column: span 2; background: #2e7d32; color: #fff; font-size: 20px; }
+        button.eq { grid-column: 4 / span 2; background: #2e7d32; color: #fff; font-size: 20px; }
         button.eq:active { background: #4caf50; }
         .mode-indicator { color: #888; font-size: 12px; text-align: left; margin-bottom: 8px; font-weight: bold; }
     </style>
@@ -35,52 +35,40 @@
     </div>
     
     <div class="grid">
-        <!-- Row 1 -->
         <button class="sci" onclick="toggleDegRad()" id="toggle-mode">DEG</button>
         <button class="sci" onclick="pressSci('sin')">sin</button>
         <button class="sci" onclick="pressSci('cos')">cos</button>
         <button class="sci" onclick="pressSci('tan')">tan</button>
         <button class="fn" onclick="clearDisplay()">C</button>
-        
-        <!-- Row 2 -->
         <button class="sci" onclick="pressSci('ln')">ln</button>
         <button class="sci" onclick="pressSci('log')">log</button>
         <button class="sci" onclick="pressSci('π')">π</button>
         <button class="sci" onclick="pressSci('e')">e</button>
         <button class="fn" onclick="backspace()">⌫</button>
-        
-        <!-- Row 3 -->
         <button class="sci" onclick="pressSci('sqrt')">√</button>
         <button class="sci" onclick="pressSci('pow')">xʸ</button>
         <button class="sci" onclick="pressSci('sqr')">x²</button>
         <button class="sci" onclick="press('(')">(</button>
         <button class="sci" onclick="press(')')">)</button>
-        
-        <!-- Row 4 -->
-        <button class="sci" onclick="pressSci('exp')">Exp</button>
+        <button class="sci" onclick="pressSci('percent')">%</button>
         <button onclick="press('7')">7</button>
         <button onclick="press('8')">8</button>
         <button onclick="press('9')">9</button>
         <button class="op" onclick="press('/')">÷</button>
-        
-        <!-- Row 5 -->
-        <button class="sci" onclick="pressSci('fact')">n!</button>
+        <button class="sci" onclick="pressSci('exp')">Exp</button>
         <button onclick="press('4')">4</button>
         <button onclick="press('5')">5</button>
         <button onclick="press('6')">6</button>
         <button class="op" onclick="press('*')">×</button>
-        
-        <!-- Row 6 -->
-        <button class="sci" onclick="setMemory('M+')">M+</button>
+        <button class="sci" onclick="pressSci('fact')">n!</button>
         <button onclick="press('1')">1</button>
         <button onclick="press('2')">2</button>
         <button onclick="press('3')">3</button>
         <button class="op" onclick="press('-')">−</button>
-        
-        <!-- Row 7 -->
-        <button class="sci" onclick="setMemory('MR')">MR</button>
+        <button class="sci" onclick="setMemory('M+')">M+</button>
         <button onclick="press('0')">0</button>
         <button onclick="press('.')">.</button>
+        <button class="sci" onclick="setMemory('MR')">MR</button>
         <button class="op" onclick="press('+')">+</button>
         <button class="eq" onclick="calculate()">=</button>
     </div>
@@ -133,6 +121,9 @@
                 break;
             case 'sqr':
                 display.value = Math.pow(current, 2);
+                break;
+            case 'percent':
+                display.value = current / 100;
                 break;
             case 'π':
                 if(shouldResetDisplay && display.value !== '0') { display.value = Math.PI; } 
