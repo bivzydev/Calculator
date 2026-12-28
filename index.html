@@ -31,7 +31,7 @@
     <div class="mode-indicator" id="deg-rad-indicator">RAD</div>
     <div class="screen-wrapper">
         <div id="history"></div>
-        <input type="text" id="display" value="0" readonly>
+        <input type="text" id="display" value="0" readonly aria-label="Calculator display" aria-live="polite">
     </div>
     
     <div class="grid">
@@ -74,137 +74,7 @@
     </div>
 </div>
 
-<script>
-    const display = document.getElementById('display');
-    const history = document.getElementById('history');
-    const modeIndicator = document.getElementById('deg-rad-indicator');
-    const toggleBtn = document.getElementById('toggle-mode');
-    
-    let isRad = true;
-    let memoryValue = 0;
-    let shouldResetDisplay = false;
-
-    function press(val) {
-        if (display.value === '0' || display.value === 'Error' || shouldResetDisplay) {
-            display.value = val;
-            shouldResetDisplay = false;
-        } else {
-            display.value += val;
-        }
-    }
-
-    function pressSci(type) {
-        let current = parseFloat(display.value);
-        if (isNaN(current) && !['π', 'e'].includes(type)) return;
-
-        shouldResetDisplay = true;
-        history.innerText = `${type}(${display.value})`;
-
-        switch(type) {
-            case 'sin':
-                display.value = Math.sin(isRad ? current : current * Math.PI / 180);
-                break;
-            case 'cos':
-                display.value = Math.cos(isRad ? current : current * Math.PI / 180);
-                break;
-            case 'tan':
-                display.value = Math.tan(isRad ? current : current * Math.PI / 180);
-                break;
-            case 'ln':
-                display.value = Math.log(current);
-                break;
-            case 'log':
-                display.value = Math.log10(current);
-                break;
-            case 'sqrt':
-                display.value = Math.sqrt(current);
-                break;
-            case 'sqr':
-                display.value = Math.pow(current, 2);
-                break;
-            case 'percent':
-                display.value = current / 100;
-                break;
-            case 'π':
-                if(shouldResetDisplay && display.value !== '0') { display.value = Math.PI; } 
-                else { press(Math.PI); }
-                shouldResetDisplay = false;
-                break;
-            case 'e':
-                if(shouldResetDisplay && display.value !== '0') { display.value = Math.E; } 
-                else { press(Math.E); }
-                shouldResetDisplay = false;
-                break;
-            case 'pow':
-                press('**');
-                shouldResetDisplay = false;
-                history.innerText = '';
-                break;
-            case 'exp':
-                press('*10**');
-                shouldResetDisplay = false;
-                history.innerText = '';
-                break;
-            case 'fact':
-                display.value = factorial(current);
-                break;
-        }
-    }
-
-    function factorial(n) {
-        if (n < 0 || !Number.isInteger(n)) return 'Error';
-        if (n === 0 || n === 1) return 1;
-        let result = 1;
-        for (let i = 2; i <= n; i++) result *= i;
-        return result;
-    }
-
-    function toggleDegRad() {
-        isRad = !isRad;
-        modeIndicator.innerText = isRad ? 'RAD' : 'DEG';
-        toggleBtn.innerText = isRad ? 'DEG' : 'RAD';
-    }
-
-    function clearDisplay() {
-        display.value = '0';
-        history.innerText = '';
-    }
-
-    function backspace() {
-        if (display.value.length > 1) {
-            display.value = display.value.slice(0, -1);
-        } else {
-            display.value = '0';
-        }
-    }
-
-    function setMemory(action) {
-        let current = parseFloat(display.value);
-        if (isNaN(current)) return;
-        
-        if (action === 'M+') {
-            memoryValue += current;
-            shouldResetDisplay = true;
-        } else if (action === 'MR') {
-            display.value = memoryValue;
-            shouldResetDisplay = false;
-        }
-    }
-
-    function calculate() {
-        try {
-            let expression = display.value;
-            history.innerText = expression + ' =';
-            // Safe evaluation using standard JS operations mapping
-            let result = eval(expression);
-            display.value = Number(result.toFixed(10)); // Strips trailing precision issues
-            shouldResetDisplay = true;
-        } catch (e) {
-            display.value = 'Error';
-            shouldResetDisplay = true;
-        }
-    }
-</script>
+<script src="./calculator.js"></script>
 
 </body>
 </html>
